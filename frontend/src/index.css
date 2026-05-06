@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+:root {
+  --aqua-100: #A7EBF2;
+  --aqua-300: #54ACBF;
+  --blue-500: #26658C;
+  --blue-800: #023859;
+  --blue-950: #011C40;
+  --ink-100: #F5FCFF;
+  --ink-200: #D8F3F7;
+  --ink-300: #A9CAD3;
+  --ring-soft: rgba(167, 235, 242, 0.28);
+  --glass-line: rgba(167, 235, 242, 0.18);
+  --shadow-deep: 0 26px 80px rgba(1, 28, 64, 0.42);
+  --shadow-glow: 0 18px 52px rgba(84, 172, 191, 0.18);
+  color: #f8fbff;
+  background: #011c40;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(84, 172, 191, 0.22), transparent 32rem),
+    radial-gradient(circle at 88% 18%, rgba(167, 235, 242, 0.14), transparent 30rem),
+    linear-gradient(180deg, var(--blue-950), #02162e 55%, var(--blue-950));
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #011c40;
+  background: #a7ebf2;
+}
+
+.site-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(1, 28, 64, 0.72), rgba(1, 28, 64, 0.96)),
+    radial-gradient(circle at 15% 0%, rgba(84, 172, 191, 0.2), transparent 26rem),
+    radial-gradient(circle at 86% 10%, rgba(167, 235, 242, 0.12), transparent 22rem);
+}
+
+.section-wrap {
+  position: relative;
+  padding: 5rem 1rem;
+}
+
+.section-inner {
+  width: min(100% - 0rem, 80rem);
+  margin-inline: auto;
+}
+
+.section-dark {
+  background:
+    linear-gradient(180deg, rgba(1, 28, 64, 0.98), rgba(2, 56, 89, 0.72)),
+    radial-gradient(circle at 15% 12%, rgba(84, 172, 191, 0.12), transparent 24rem);
+}
+
+.section-blue {
+  background:
+    linear-gradient(135deg, rgba(2, 56, 89, 0.95), rgba(1, 28, 64, 0.96)),
+    radial-gradient(circle at 82% 18%, rgba(167, 235, 242, 0.12), transparent 25rem);
+}
+
+.section-light-accent {
+  background:
+    linear-gradient(135deg, var(--aqua-100), #d9fbff 48%, var(--aqua-300));
+  color: var(--blue-950);
+}
+
+.glass-panel {
+  border: 1px solid rgba(167, 235, 242, 0.18);
+  background:
+    linear-gradient(145deg, rgba(2, 56, 89, 0.78), rgba(1, 28, 64, 0.9)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+  box-shadow: var(--shadow-deep);
+  backdrop-filter: blur(18px);
+}
+
+.surface-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(145deg, rgba(2, 56, 89, 0.82), rgba(1, 28, 64, 0.92)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+  box-shadow: var(--shadow-deep);
+}
+
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(167, 235, 242, 0.16), transparent 42%),
+    radial-gradient(circle at top right, rgba(84, 172, 191, 0.18), transparent 18rem);
+  opacity: 0.7;
+}
+
+.surface-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.interactive-card {
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+.interactive-card:hover {
+  border-color: rgba(167, 235, 242, 0.38);
+  box-shadow: var(--shadow-deep), var(--shadow-glow);
+  transform: translateY(-6px);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+  min-height: 2.75rem;
+}
+
+.btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(135deg, var(--aqua-100), var(--aqua-300));
+  color: var(--blue-950);
+  box-shadow: 0 18px 34px rgba(84, 172, 191, 0.24);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 22px 48px rgba(84, 172, 191, 0.32);
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(167, 235, 242, 0.32);
+  background: rgba(167, 235, 242, 0.08);
+  color: var(--aqua-100);
+  backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover {
+  border-color: rgba(167, 235, 242, 0.55);
+  background: rgba(167, 235, 242, 0.14);
+  transform: translateY(-3px);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-100);
+}
+
+.icon-button {
+  width: 2.75rem;
+  border: 1px solid rgba(167, 235, 242, 0.18);
+  background: rgba(1, 28, 64, 0.42);
+  color: var(--ink-100);
+}
+
+.form-control {
+  width: 100%;
+  border: 1px solid rgba(167, 235, 242, 0.16);
+  border-radius: 0.9rem;
+  background: rgba(1, 28, 64, 0.82);
+  color: var(--ink-100);
+  outline: none;
+  padding: 0.95rem 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.form-control:focus {
+  border-color: var(--aqua-100);
+  box-shadow: 0 0 0 4px var(--ring-soft);
+}
+
+.form-label {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--ink-200);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(167, 235, 242, 0.22);
+  border-radius: 999px;
+  background: rgba(167, 235, 242, 0.1);
+  color: var(--aqua-100);
+  font-weight: 800;
+}
+
+.gradient-title {
+  background: linear-gradient(135deg, #ffffff 8%, var(--aqua-100) 45%, var(--aqua-300) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 235, 242, 0.45), transparent);
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(rgba(167, 235, 242, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 235, 242, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.animated-gradient {
+  background-size: 180% 180%;
+  animation: gradient-drift 14s ease-in-out infinite;
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (min-width: 640px) {
+  .section-wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-wrap {
+    padding-inline: 2rem;
+  }
+}
