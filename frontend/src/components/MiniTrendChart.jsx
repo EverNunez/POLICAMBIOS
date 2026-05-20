@@ -1,11 +1,14 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { formatPercent } from '../utils/formatters'
+import useLanguage from '../hooks/useLanguage'
+
 
 function MiniTrendChart({ trend }) {
   const history = trend?.historial?.length ? trend.historial : [1, 1.2, 1.15, 1.35]
   const min = Math.min(...history)
   const max = Math.max(...history)
   const range = max - min || 1
+  const { t } = useLanguage()
   const isDown = trend?.direccion === 'baja' || Number(trend?.variacion) < 0
   const color = isDown ? '#54ACBF' : '#A7EBF2'
   const points = history
@@ -20,7 +23,7 @@ function MiniTrendChart({ trend }) {
     <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.045] p-3">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">
-          {trend?.etiqueta || 'Tendencia de ejemplo'}
+          {trend?.etiqueta || t('exampleTrend')}
         </p>
         <span className="inline-flex items-center gap-1 rounded-full bg-[#A7EBF2]/10 px-2 py-1 text-xs font-bold text-[#DFFBFF]">
           {isDown ? <ArrowDownRight size={14} /> : <ArrowUpRight size={14} />}
@@ -32,7 +35,7 @@ function MiniTrendChart({ trend }) {
         className="mt-3 h-14 w-full overflow-visible"
         viewBox="0 0 120 56"
         role="img"
-        aria-label="Tendencia de ejemplo de la cotización"
+        aria-label={t('exampleTrendAria')}
       >
         <defs>
           <linearGradient id={`trend-${isDown ? 'down' : 'up'}`} x1="0" x2="1">

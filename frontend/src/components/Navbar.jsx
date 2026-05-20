@@ -105,7 +105,7 @@ function Navbar() {
           type="button"
           className="icon-button shrink-0"
           onClick={() => setOpen((value) => !value)}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={open ? t('closeMenu') : t('openMenu')}
           aria-expanded={open}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -118,7 +118,7 @@ function Navbar() {
             <motion.button
               type="button"
               className="fixed inset-0 top-[72px] z-40 bg-[#011C40]/45 backdrop-blur-sm"
-              aria-label="Cerrar menú"
+              aria-label={t('closeMenu')}
               onClick={() => setOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -127,7 +127,7 @@ function Navbar() {
             />
 
             <motion.aside
-              className="fixed right-4 top-[88px] z-[60] w-[min(92vw,390px)] overflow-hidden rounded-3xl border border-[#A7EBF2]/18 bg-[#011C40]/96 p-4 shadow-2xl shadow-[#011C40]/70 backdrop-blur-2xl"
+              className="fixed right-4 top-[88px] z-[60] max-h-[calc(100vh-104px)] w-[min(92vw,390px)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-3xl border border-[#A7EBF2]/18 bg-[#011C40]/96 p-4 shadow-2xl shadow-[#011C40]/70 backdrop-blur-2xl"
               initial={{ opacity: 0, x: 24, scale: 0.98 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 20, scale: 0.98 }}
@@ -146,7 +146,7 @@ function Navbar() {
                   type="button"
                   className="icon-button"
                   onClick={() => setOpen(false)}
-                  aria-label="Cerrar menú"
+                  aria-label={t('closeMenu')}
                 >
                   <X size={18} />
                 </button>

@@ -2,8 +2,10 @@ import { motion } from 'framer-motion'
 import { ArrowDownToLine, ArrowUpFromLine, ExternalLink, Trophy } from 'lucide-react'
 import { formatRate } from '../utils/formatters'
 import OfficialLinkButton from './OfficialLinkButton'
+import useLanguage from '../hooks/useLanguage'
 
 function BestOptionCard({ option, type }) {
+  const { t } = useLanguage()
   if (!option) {
     return null
   }
@@ -45,7 +47,7 @@ function BestOptionCard({ option, type }) {
           item={data.casaCambio}
           label={
             <>
-              Ver página oficial
+              {t('goOfficialPage')}
               <ExternalLink size={15} />
             </>
           }

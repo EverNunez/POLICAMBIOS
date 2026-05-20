@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion'
+import useLanguage from '../hooks/useLanguage'
+
 
 function TeamCard({ member, index }) {
+  const { t } = useLanguage()
   const initials = member.nombre
     .split(' ')
     .map((part) => part[0])
@@ -31,7 +34,7 @@ function TeamCard({ member, index }) {
         </p>
       )}
       <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-[#A7EBF2]">
-        Integrante {index + 1}
+        {t('teamMember')} {index + 1}
       </p>
     </motion.article>
   )

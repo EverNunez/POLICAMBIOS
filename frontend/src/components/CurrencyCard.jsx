@@ -1,17 +1,19 @@
 import { motion } from 'framer-motion'
 import { ExternalLink, Star, TrendingDown, TrendingUp } from 'lucide-react'
 import { formatDateTime, formatRate } from '../utils/formatters'
+import useLanguage from '../hooks/useLanguage'
 import MiniTrendChart from './MiniTrendChart'
 import OfficialLinkButton from './OfficialLinkButton'
 
 function CurrencyCard({ quote, bestBuyId, bestSellId }) {
+  const { t } = useLanguage()
   const isBestBuy = quote.id === bestBuyId
   const isBestSell = quote.id === bestSellId
   const sourceLabel = quote.esReal
     ? quote.fuenteTipo === 'oficial_general'
-      ? 'Fuente oficial general'
-      : 'Fuente oficial'
-    : 'Datos de ejemplo para presentación académica'
+      ? t('officialGeneralSource')
+    : t('officialSource')
+  : t('sampleData')
 
   return (
     <motion.article
@@ -37,7 +39,7 @@ function CurrencyCard({ quote, bestBuyId, bestSellId }) {
         <div className="rounded-2xl border border-white/10 bg-[#011C40]/70 p-4">
           <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-slate-400">
             <TrendingUp size={14} />
-            Compra
+            {t('buyLabel')}
           </p>
           <p className="mt-3 text-3xl font-black text-white">
             Gs. {formatRate(quote.compra, quote.moneda?.codigo)}
@@ -45,14 +47,14 @@ function CurrencyCard({ quote, bestBuyId, bestSellId }) {
           {isBestSell && (
             <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#A7EBF2]/15 px-3 py-1 text-xs font-bold text-[#A7EBF2]">
               <Star size={13} />
-              Mejor venta
+              {t('bestSell')}
             </span>
           )}
         </div>
         <div className="rounded-2xl border border-white/10 bg-[#011C40]/70 p-4">
           <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-slate-400">
             <TrendingDown size={14} />
-            Venta
+            {t('sellLabel')}
           </p>
           <p className="mt-3 text-3xl font-black text-white">
             Gs. {formatRate(quote.venta, quote.moneda?.codigo)}
@@ -60,7 +62,7 @@ function CurrencyCard({ quote, bestBuyId, bestSellId }) {
           {isBestBuy && (
             <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#A7EBF2]/15 px-3 py-1 text-xs font-bold text-[#A7EBF2]">
               <Star size={13} />
-              Mejor compra
+              {t('bestBuy')}
             </span>
           )}
         </div>
@@ -79,7 +81,7 @@ function CurrencyCard({ quote, bestBuyId, bestSellId }) {
 
       <div className="mt-5 flex flex-col gap-4 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate-400">
-          Última actualización:{' '}
+          {t('lastUpdate')}:{' '}
           {formatDateTime(quote.updated_at || quote.updatedAt || quote.actualizadoEn)}
         </p>
 
@@ -87,7 +89,7 @@ function CurrencyCard({ quote, bestBuyId, bestSellId }) {
           item={quote.casaCambio}
           label={
             <>
-              Ir a página oficial
+              {t('goOfficialPage')}
               <ExternalLink size={15} />
             </>
           }

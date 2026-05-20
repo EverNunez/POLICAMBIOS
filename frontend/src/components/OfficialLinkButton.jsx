@@ -1,3 +1,5 @@
+import useLanguage from '../hooks/useLanguage'
+
 const getOfficialUrl = (item) =>
   String(item?.website || item?.urlOficial || item?.sitioWeb || '').trim()
 
@@ -6,9 +8,10 @@ const isValidOfficialUrl = (url) => /^https?:\/\//i.test(url)
 function OfficialLinkButton({
   item,
   className = 'btn-secondary px-4 py-2 text-sm',
-  label = 'Ir a página oficial',
-  disabledLabel = 'Sin página oficial',
+  label,
+  disabledLabel,
 }) {
+  const { t } = useLanguage()
   const url = getOfficialUrl(item)
 
   if (!isValidOfficialUrl(url)) {
@@ -18,7 +21,7 @@ function OfficialLinkButton({
         className="btn-ghost cursor-not-allowed px-4 py-2 text-sm text-slate-400"
         disabled
       >
-        {disabledLabel}
+        {disabledLabel || t('noOfficialPage')}
       </button>
     )
   }
@@ -30,9 +33,10 @@ function OfficialLinkButton({
       rel="noopener noreferrer"
       className={className}
     >
-      {label}
+      {label || t('goOfficialPage')}
     </a>
   )
 }
 
 export default OfficialLinkButton
+
