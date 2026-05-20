@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="10" x2="56" y1="8" y2="58">
+      <stop offset="0" stop-color="#A7EBF2"/>
+      <stop offset="0.48" stop-color="#54ACBF"/>
+      <stop offset="1" stop-color="#011C40"/>
+    </linearGradient>
+    <linearGradient id="line" x1="16" x2="50" y1="44" y2="18">
+      <stop offset="0" stop-color="#A7EBF2"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#011C40"/>
+  <rect x="5" y="5" width="54" height="54" rx="14" fill="url(#bg)" opacity="0.92"/>
+  <path d="M18 42h28" stroke="#011C40" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M18 42c5-15 12-20 20-20h8" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M41 15l8 7-8 7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="22" r="7" fill="#011C40" opacity="0.9"/>
+  <text x="22" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#A7EBF2">P</text>
+</svg>
