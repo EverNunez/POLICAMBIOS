@@ -79,7 +79,7 @@ function InfoCarousel() {
             type="button"
             className="icon-button"
             onClick={() => goTo('prev')}
-            aria-label="Anterior"
+            aria-label={t('previous')}
           >
             <ChevronLeft size={18} />
           </button>
@@ -87,7 +87,7 @@ function InfoCarousel() {
             type="button"
             className="icon-button"
             onClick={() => goTo('next')}
-            aria-label="Siguiente"
+            aria-label={t('next')}
           >
             <ChevronRight size={18} />
           </button>
@@ -97,7 +97,7 @@ function InfoCarousel() {
       <div className="mt-7 grid gap-6 lg:grid-cols-[1fr_0.72fr]">
         <AnimatePresence mode="wait">
           <motion.div
-            key={slide.title}
+            key={slide.titleKey}
             initial={{ opacity: 0, x: 26 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -24 }}
@@ -126,7 +126,7 @@ function InfoCarousel() {
 
             return (
               <button
-                key={item.title}
+                key={item.titleKey}
                 type="button"
                 className={`flex items-center gap-3 rounded-2xl border p-3 text-left ${
                   isActive
@@ -161,7 +161,7 @@ function InfoCarousel() {
       <div className="mt-6 flex gap-2">
         {slides.map((item, index) => (
           <button
-            key={item.title}
+            key={item.titleKey}
             type="button"
             className={`h-2 rounded-full transition-all ${
               index === active ? 'w-12 bg-[#A7EBF2]' : 'w-2 bg-white/25'
