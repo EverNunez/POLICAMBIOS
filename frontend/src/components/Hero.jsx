@@ -105,7 +105,7 @@ function Hero({ quotes = [], lastUpdated = '' }) {
                           {formatPercent(Math.abs(Number(quote.variacion || 0)))}
                         </>
                       ) : (
-                        'Cargando'
+                        t('loading')
                       )}
                     </p>
                   </motion.div>
@@ -136,7 +136,7 @@ function Hero({ quotes = [], lastUpdated = '' }) {
                   {t('heroComparisonPanel')}
                 </p>
                 <h2 className="mt-1 text-3xl font-black text-white">
-                  Centro CDE
+                  {t('heroLocationShort')}
                 </h2>
                 <p className="mt-2 text-xs font-semibold text-[#A7EBF2]">
                   {t('lastUpdate')}:{' '}
@@ -158,7 +158,7 @@ function Hero({ quotes = [], lastUpdated = '' }) {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-sm text-slate-300">Venta</p>
+                        <p className="text-sm text-slate-300">{t('sellLabel')}</p>
                         <p className="mt-1 text-3xl font-black text-white">
                           Gs. {formatRate(quote.venta, quote.moneda?.codigo)}
                         </p>
@@ -171,7 +171,7 @@ function Hero({ quotes = [], lastUpdated = '' }) {
                           {quote.moneda?.codigo}
                         </p>
                         <p className="mt-2 rounded-full bg-[#54ACBF]/20 px-3 py-1 text-xs font-semibold text-[#A7EBF2]">
-                          Tendencia de ejemplo
+                          {t('exampleTrend')}
                         </p>
                       </div>
                     </div>
@@ -179,7 +179,7 @@ function Hero({ quotes = [], lastUpdated = '' }) {
                 ))
               ) : (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-sm text-slate-300">
-                  Cargando cotizaciones desde la API...
+                  {t('loadingRatesFromApi')}
                 </div>
               )}
             </div>

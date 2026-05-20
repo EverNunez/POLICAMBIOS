@@ -1,15 +1,19 @@
 import { Link } from 'react-router-dom'
 import { Code2, GraduationCap, MapPin } from 'lucide-react'
 import BrandLogo from './BrandLogo'
+import useLanguage from '../hooks/useLanguage'
 
 const links = [
-  ['Cotizaciones', '/cotizaciones'],
-  ['Calculadora', '/calculadora'],
-  ['Dónde conviene más', '/donde-conviene'],
-  ['Lugares', '/lugares'],
+  ['quotes', '/cotizaciones'],
+  ['calculator', '/calculadora'],
+  ['bestOption', '/donde-conviene'],
+  ['places', '/lugares'],
 ]
 
+
 function Footer() {
+  const { t } = useLanguage()
+
   return (
     <footer className="relative overflow-hidden border-t border-[#A7EBF2]/14 bg-[#010f24]">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A7EBF2]/50 to-transparent" />
@@ -20,19 +24,18 @@ function Footer() {
         <div>
           <BrandLogo />
           <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">
-            Plataforma académica con interfaz financiera moderna para comparar
-            cotizaciones, calcular cambios y consultar casas de cambio del centro.
+            {t('footerDescription')}
           </p>
         </div>
 
         <div>
           <h3 className="text-sm font-black uppercase tracking-[0.18em] text-[#A7EBF2]">
-            Navegación
+            {t('navigation')}
           </h3>
           <div className="mt-4 grid gap-2 text-sm text-slate-300">
             {links.map(([label, to]) => (
               <Link key={to} to={to} className="hover:text-[#A7EBF2]">
-                {label}
+                {t(label)}
               </Link>
             ))}
           </div>
@@ -52,20 +55,19 @@ function Footer() {
 
         <div className="rounded-3xl border border-[#A7EBF2]/16 bg-white/[0.045] p-5">
           <p className="text-sm font-black uppercase tracking-[0.18em] text-[#A7EBF2]">
-            Presentación
+            {t('presentation')}
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-300">
-            Datos de ejemplo para presentación académica. Confirmá valores con
-            el local antes de realizar operaciones reales.
+            {t('footerPresentationText')}
           </p>
           <div className="mt-5 grid gap-3 text-sm text-[#A7EBF2]">
             <span className="inline-flex items-center gap-2">
               <MapPin size={16} />
-              Centro de Ciudad del Este, Paraguay
+              {t('footerLocation')}
             </span>
             <span className="inline-flex items-center gap-2">
               <GraduationCap size={16} />
-              Proyecto académico
+              {t('academicProject')}
             </span>
           </div>
         </div>
@@ -73,7 +75,7 @@ function Footer() {
 
       <div className="relative border-t border-white/10 px-4 py-5">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <span>POLICAMBIOS - datos de ejemplo para presentación.</span>
+          <span>{t('footerBottomText')}</span>
           <span className="inline-flex items-center gap-2">
             <Code2 size={16} />
             Frontend React

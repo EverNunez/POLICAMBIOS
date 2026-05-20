@@ -8,35 +8,39 @@ import {
   MapPinned,
   Trophy,
 } from 'lucide-react'
+import useLanguage from '../hooks/useLanguage'
+
 
 const slides = [
   {
-    title: 'Compará cotizaciones',
-    text: 'Revisá compra y venta de locales del centro en un solo lugar.',
+    titleKey: 'carouselQuotesTitle',
+    textKey: 'carouselQuotesText',
+    metricKey: 'carouselQuotesMetric',
     icon: Landmark,
-    metric: '8 locales',
   },
   {
-    title: 'Encontrá dónde conviene más',
-    text: 'El comparador detecta la mejor opción según moneda, operación y monto.',
+    titleKey: 'carouselBestTitle',
+    textKey: 'carouselBestText',
+    metricKey: 'carouselBestMetric',
     icon: Trophy,
-    metric: 'modo auto',
   },
   {
-    title: 'Calculá compra y venta',
-    text: 'Convertí entre guaraníes, dólares, reales, euros y pesos.',
+    titleKey: 'carouselCalculatorTitle',
+    textKey: 'carouselCalculatorText',
+    metricKey: 'carouselCalculatorMetric',
     icon: Calculator,
-    metric: 'en segundos',
   },
   {
-    title: 'Consultá casas de cambio del centro',
-    text: 'Mirá dirección, horario, monedas disponibles y enlaces útiles de la zona centro.',
+    titleKey: 'carouselPlacesTitle',
+    textKey: 'carouselPlacesText',
+    metricKey: 'carouselPlacesMetric',
     icon: MapPinned,
-    metric: 'Centro CDE',
   },
 ]
 
+
 function InfoCarousel() {
+  const { t } = useLanguage()
   const [active, setActive] = useState(0)
   const slide = slides[active]
   const Icon = slide.icon
@@ -64,10 +68,10 @@ function InfoCarousel() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#A7EBF2]">
-            Guía rápida
+            {t('quickGuide')}
           </p>
           <p className="mt-2 text-sm text-slate-300">
-            Conceptos principales del proyecto
+            {t('projectMainConcepts')}
           </p>
         </div>
         <div className="flex gap-2">
@@ -104,13 +108,13 @@ function InfoCarousel() {
               <Icon size={30} />
             </span>
             <p className="mt-7 text-sm font-black uppercase tracking-[0.18em] text-[#A7EBF2]">
-              {slide.metric}
+              {t(slide.metricKey)}
             </p>
             <h3 className="mt-3 text-3xl font-black text-white">
-              {slide.title}
+              {t(slide.titleKey)}
             </h3>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">
-              {slide.text}
+              {t(slide.textKey)}
             </p>
           </motion.div>
         </AnimatePresence>
@@ -142,10 +146,10 @@ function InfoCarousel() {
                 </span>
                 <span>
                   <span className="block text-sm font-black text-white">
-                    {item.title}
+                    {t(item.titleKey)}
                   </span>
                   <span className="mt-1 block text-xs text-slate-400">
-                    {item.metric}
+                    {t(item.metricKey)}
                   </span>
                 </span>
               </button>
@@ -163,7 +167,7 @@ function InfoCarousel() {
               index === active ? 'w-12 bg-[#A7EBF2]' : 'w-2 bg-white/25'
             }`}
             onClick={() => setActive(index)}
-            aria-label={`Ver ${item.title}`}
+            aria-label={`${t('view')} ${t(item.titleKey)}`}
           />
         ))}
       </div>

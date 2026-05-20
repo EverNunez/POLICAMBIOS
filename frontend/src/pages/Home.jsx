@@ -16,8 +16,13 @@ import StatCard from '../components/StatCard'
 import TeamCard from '../components/TeamCard'
 import useCotizaciones from '../hooks/useCotizaciones'
 import { api } from '../services/api'
+import useLanguage from '../hooks/useLanguage'
+
 
 function Home() {
+  const { t } = useLanguage()
+
+
   const [data, setData] = useState({
     notices: [],
     best: [],
@@ -77,26 +82,28 @@ function Home() {
         <div className="section-inner grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionTitle
-              eyebrow="Cómo funciona"
-              title="Toda la comparación en una sola experiencia"
-              description="POLICAMBIOS organiza cotizaciones, cálculos y lugares para que una persona pueda decidir con más claridad."
+              eyebrow={t('homeHowItWorks')}
+              title={t('homeAllComparisonTitle')}
+              description={t('homeAllComparisonDescription')}
             />
+
             <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
               <StatCard
-                label="Monedas"
+                label={t('homeStatsCurrenciesLabel')}
                 value="USD, BRL, EUR, ARS"
-                detail="Cotizaciones de ejemplo para las monedas principales."
+                detail={t('homeStatsCurrenciesDetail')}
               />
               <StatCard
-                label="Cobertura"
-                value="Centro CDE"
-                detail="Casas de cambio de ejemplo del centro de Ciudad del Este."
+                label={t('homeStatsCoverageLabel')}
+                value={t('homeStatsCoverageValue')}
+                detail={t('homeStatsCoverageDetail')}
               />
               <StatCard
-                label="Actualización"
+                label={t('homeStatsUpdateLabel')}
                 value="60s"
-                detail="El frontend vuelve a consultar la API automáticamente."
+                detail={t('homeStatsUpdateDetail')}
               />
+
             </div>
           </div>
           <InfoCarousel />
@@ -107,12 +114,13 @@ function Home() {
         <div className="section-inner">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <SectionTitle
-              eyebrow="Mercado"
-              title="Cotizaciones destacadas"
-              description="Muestra rápida de compra y venta según los datos de ejemplo cargados desde la API."
+              eyebrow={t('market')}
+              title={t('featuredQuotes')}
+              description={t('featuredQuotesDescription')}
             />
+
             <Link to="/cotizaciones" className="btn-primary px-5 py-3">
-              Ver todas
+              {t('viewAll')}
               <ArrowRight size={17} />
             </Link>
           </div>
@@ -141,10 +149,11 @@ function Home() {
         <div className="section-inner grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <SectionTitle
-              eyebrow="Cálculo rápido"
-              title="Mini calculadora"
-              description="Calculá cuánto recibirías y dejá que el sistema recomiende la mejor casa de cambio del demo."
+              eyebrow={t('quickCalculation')}
+              title={t('miniCalculator')}
+              description={t('homeQuickCalculationDescription')}
             />
+
             <div className="mt-8">
               <Calculator compact />
             </div>
@@ -152,10 +161,11 @@ function Home() {
 
           <div>
             <SectionTitle
-              eyebrow="Mejores opciones"
-              title="Opciones del día"
-              description="Resumen automático para compra y venta de monedas principales."
+              eyebrow={t('bestOptions')}
+              title={t('dailyOptionsTitle')}
+              description={t('dailyOptionsDescription')}
             />
+
             <div className="mt-8 grid gap-5">
               {!loading &&
                 !error &&
@@ -174,10 +184,11 @@ function Home() {
       <AnimatedSection className="section-wrap section-blue">
         <div className="section-inner">
           <SectionTitle
-            eyebrow="Avisos recientes"
-            title="Información importante"
-            description="Mensajes útiles sobre el uso del sistema, variaciones y cuidados antes de operar."
+            eyebrow={t('recentNotices')}
+            title={t('importantInfo')}
+            description={t('recentNoticesDescription')}
           />
+
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {recentNotices.map((notice) => (
               <NoticeCard key={notice.id} notice={notice} />
@@ -190,17 +201,18 @@ function Home() {
         <div className="section-inner grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionTitle
-              eyebrow="Sobre el proyecto"
-              title="Una herramienta académica con mirada práctica"
-              description="El objetivo es facilitar la comparación de cotizaciones, reducir dudas y mostrar cómo una solución web puede ordenar información financiera local."
+              eyebrow={t('aboutProject')}
+              title={t('aboutProjectTitle')}
+              description={t('aboutProjectDescription')}
             />
+
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/sobre" className="btn-primary px-5 py-3">
-                Conocer proyecto
+                {t('knowProject')}
                 <ShieldCheck size={17} />
               </Link>
               <Link to="/lugares" className="btn-secondary px-5 py-3">
-                Ver lugares
+                {t('viewPlaces')}
                 <Building2 size={17} />
               </Link>
             </div>
@@ -218,17 +230,17 @@ function Home() {
           <div>
             <p className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-[0.18em]">
               <BadgeDollarSign size={18} />
-              Listo para presentar
+              {t('readyToPresent')}
             </p>
             <h2 className="mt-2 text-3xl font-black">
-              Compará, calculá y decidí con una sola plataforma.
+              {t('homeFinalTitle')}
             </h2>
           </div>
           <Link
             to="/donde-conviene"
             className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#011C40] px-6 py-3 font-bold text-white shadow-xl shadow-[#011C40]/20 hover:-translate-y-1"
           >
-            Buscar mejor opción
+            {t('findBestOption')}
             <ArrowRight size={18} />
           </Link>
         </div>

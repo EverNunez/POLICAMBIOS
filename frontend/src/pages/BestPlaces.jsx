@@ -57,16 +57,16 @@ function BestPlaces() {
 
   const actualizarYComparar = async () => {
     setRefreshing(true)
-    setUpdateMessage('Actualizando cotizaciones...')
+    setUpdateMessage(t('updatingQuotesLabel'))
 
     try {
       const payload = await cotizacionesService.actualizarCotizaciones()
       setUpdateStatus(payload.data?.estado || null)
-      setUpdateMessage(payload.message || 'Cotizaciones actualizadas')
+      setUpdateMessage(payload.message || t('quotesUpdated'))
       cargarMejorOpcion(true)
     } catch {
-      setUpdateMessage('No se pudo actualizar desde la fuente oficial')
-      setError('No se pudo actualizar desde la fuente oficial')
+      setUpdateMessage(t('officialSourceUpdateFailed'))
+      setError(t('officialSourceUpdateFailed'))
       setRefreshing(false)
     }
   }
@@ -189,8 +189,8 @@ function BestPlaces() {
               )}
               {updateStatus && (
                 <p className="mt-1 text-slate-300">
-                  Actualizadas: {updateStatus.updatedCount || 0} · Errores:{' '}
-                  {updateStatus.errorCount || 0} · Fuentes no disponibles:{' '}
+                  {t('updatedCount')}: {updateStatus.updatedCount || 0} · {t('errorCount')}:{' '}
+                  {updateStatus.errorCount || 0} · {t('unavailableSources')}:{' '}
                   {updateStatus.unavailableCount || 0}
                 </p>
               )}
@@ -203,20 +203,19 @@ function BestPlaces() {
             {!loading && !error && data?.porMonto && (
               <div className="surface-card p-6">
                 <p className="text-sm font-black uppercase tracking-[0.18em] text-[#A7EBF2]">
-                  Recomendación según monto
+                  {t('youWouldReceiveApprox')}{' '}
                 </p>
                 <h2 className="mt-3 text-3xl font-black text-white">
                   {data.porMonto.casaCambio.nombre}
                 </h2>
                 <p className="mt-3 text-lg text-slate-200">
-                  Recibirías aproximadamente{' '}
+                  {t('youWouldReceiveApprox')}{' '}
                   <span className="font-black text-[#A7EBF2]">
                     {formatMoney(data.porMonto.recibis, data.porMonto.monedaResultado)}
                   </span>
                 </p>
                 <p className="mt-2 text-sm text-slate-300">
-                  La recomendación se calcula comparando las cotizaciones de
-                  ejemplo disponibles para la moneda seleccionada.
+                  {t('amountRecommendationDescription')}
                 </p>
               </div>
             )}
@@ -227,10 +226,11 @@ function BestPlaces() {
       <section className="section-wrap section-blue">
         <div className="section-inner">
           <SectionTitle
-            eyebrow="Resumen general"
-            title="Mejores lugares por moneda"
-            description="Compra usa la venta más baja. Venta usa la compra más alta."
+            eyebrow={t('generalSummary')}
+            title={t('bestPlacesByCurrency')}
+            description={t('bestPlacesSummaryDescription')}
           />
+
 
           {loading && <div className="mt-8"><LoadingSpinner /></div>}
           {!loading && !error && (

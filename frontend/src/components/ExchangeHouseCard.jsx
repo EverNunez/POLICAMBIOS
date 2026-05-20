@@ -3,8 +3,10 @@ import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { formatRate } from '../utils/formatters'
 import OfficialLinkButton from './OfficialLinkButton'
+import useLanguage from '../hooks/useLanguage'
 
 function ExchangeHouseCard({ house, quotes = [] }) {
+  const { t } = useLanguage()
   const updateInfo = house.actualizacionAutomatica
   const updateAvailable =
     house.permiteActualizacion || house.permite_actualizacion
@@ -32,11 +34,11 @@ function ExchangeHouseCard({ house, quotes = [] }) {
         </p>
         <p className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3">
           <Phone className="mt-0.5 shrink-0 text-[#A7EBF2]" size={17} />
-          {house.telefono || 'Teléfono no disponible'}
+          {house.telefono || t('phoneUnavailable')}
         </p>
         <p className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-3">
           <Clock className="mt-0.5 shrink-0 text-[#A7EBF2]" size={17} />
-          {house.horario || 'Horario no disponible'}
+          {house.horario || t('hoursUnavailable')}
         </p>
       </div>
 
@@ -51,19 +53,20 @@ function ExchangeHouseCard({ house, quotes = [] }) {
       <div className="mt-5 rounded-2xl border border-[#A7EBF2]/14 bg-[#A7EBF2]/8 px-4 py-3 text-sm text-[#DFFBFF]">
         <p className="font-bold">
           {updateAvailable
-            ? 'Actualización automática disponible'
-            : 'Actualización automática no disponible para este local'}
+           ? t('automaticUpdateAvailable')
+          : t('automaticUpdateUnavailable')
+          }
         </p>
         <p className="mt-1 text-xs leading-5 text-slate-300">
           {updateInfo?.mensaje ||
-            'Si no existe una fuente oficial clara, se mantienen datos de ejemplo.'}
+            t('sampleDataFallback')}
         </p>
       </div>
 
       {quotes.length > 0 && (
         <div className="mt-6 rounded-3xl border border-[#A7EBF2]/16 bg-[#011C40]/70 p-4">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-[#A7EBF2]">
-            Cotizaciones de ejemplo
+            {t('exampleRates')}
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {quotes.map((quote) => (
@@ -75,13 +78,13 @@ function ExchangeHouseCard({ house, quotes = [] }) {
                   {quote.moneda?.codigo}
                 </p>
                 <p className="mt-2 text-xs text-slate-300">
-                  Compra: Gs. {formatRate(quote.compra, quote.moneda?.codigo)}
+                  {t('buyLabel')}: Gs. {formatRate(quote.compra, quote.moneda?.codigo)}
                 </p>
                 <p className="mt-1 text-xs text-slate-300">
-                  Venta: Gs. {formatRate(quote.venta, quote.moneda?.codigo)}
+                  {t('sellLabel')}: Gs. {formatRate(quote.venta, quote.moneda?.codigo)}
                 </p>
                 <p className="mt-2 text-[11px] font-semibold text-[#A7EBF2]">
-                  {quote.esReal ? 'Fuente oficial' : 'Datos de ejemplo'}
+                  {quote.esReal ? t('officialSource') : t('sampleDataShort')}
                 </p>
               </div>
             ))}
@@ -95,7 +98,7 @@ function ExchangeHouseCard({ house, quotes = [] }) {
           className="btn-primary px-4 py-2 text-sm"
           label={
             <>
-              Ir a página oficial
+              {t('goOfficialPage')}
               <ExternalLink size={15} />
             </>
           }
@@ -105,7 +108,7 @@ function ExchangeHouseCard({ house, quotes = [] }) {
           to={`/cotizaciones?buscar=${encodeURIComponent(house.nombre)}`}
           className="btn-secondary px-4 py-2 text-sm"
         >
-          Ver cotizaciones
+          {t('viewQuotes')}
         </Link>
 
         {house.mapaUrl && (
@@ -115,7 +118,7 @@ function ExchangeHouseCard({ house, quotes = [] }) {
             rel="noopener noreferrer"
             className="btn-ghost px-4 py-2 text-sm"
           >
-            Ver en mapa
+            {t('viewOnMap')}
           </a>
         )}
       </div>

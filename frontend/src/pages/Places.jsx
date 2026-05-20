@@ -57,10 +57,11 @@ function Places() {
           </div>
 
           <SectionTitle
-            eyebrow="Directorio"
-            title="Locales incluidos en el demo"
-            description="Estos registros pertenecen a locales del centro de Ciudad del Este y usan cotizaciones de ejemplo."
+            eyebrow={t('directory')}
+            title={t('demoPlaces')}
+            description={t('demoPlacesDescription')}
           />
+
 
           <div className="mt-8">
             {loading && <LoadingSpinner />}
@@ -68,7 +69,7 @@ function Places() {
             {quotesError && <ErrorMessage message={quotesError} />}
             {quotesLoading && !loading && (
               <div className="mb-5">
-                <LoadingSpinner label="Actualizando cotizaciones..." />
+                <LoadingSpinner label={t('updatingQuotesLabel')} />
               </div>
             )}
             {!loading && !error && (

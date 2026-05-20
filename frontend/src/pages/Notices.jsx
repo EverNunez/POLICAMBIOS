@@ -35,9 +35,9 @@ function Notices() {
       <section className="section-wrap section-dark">
         <div className="section-inner">
           <SectionTitle
-            eyebrow="Comunicados"
-            title="Avisos importantes"
-            description="Antes de operar con dinero real, confirmá siempre con el local correspondiente."
+            eyebrow={t('communications')}
+            title={t('importantNotices')}
+            description={t('noticesSectionDescription')}
           />
 
           <div className="mt-8">
